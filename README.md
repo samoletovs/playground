@@ -3,6 +3,22 @@
 ## Overview
 Single-file HTML mini-games for kids — no build step, pure browser arcade.
 
+## Solution flow
+
+A menu link opens a whole game in the browser. For example, Breakout keeps
+its high scores on that device; no account or score server is involved.
+
+```mermaid
+flowchart TD
+    Menu["Choose Breakout from the arcade"] --> Game["Open the single HTML game"]
+    Game --> Play["Player input advances the game and score"]
+    Play --> Finish["Finish a round"]
+    Finish --> Board["Update and display this browser's top scores"]
+    Board -->|Play again| Game
+```
+
+Follow the [menu](index.html), [Breakout game](breakout.html) and [local leaderboard](leaderboard.js).
+
 ## Features
 - Bilingual UI (RU/LV switcher)
 - First-run onboarding tutorial in every game (replay anytime with the `?` button, optional 🔊 voice)
